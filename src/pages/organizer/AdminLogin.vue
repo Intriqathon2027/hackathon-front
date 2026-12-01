@@ -67,6 +67,8 @@
           v-model="email"
           :placeholder="t('login.email')"
           :rules="[required, emailRule]"
+          type="email"
+          autocomplete="email"
           prepend-inner-icon="mdi-email"
           outlined
           dense
@@ -80,6 +82,7 @@
           :placeholder="t('login.password')"
           :rules="[required]"
           type="password"
+          autocomplete="current-password"
           prepend-inner-icon="mdi-lock"
           outlined
           dense

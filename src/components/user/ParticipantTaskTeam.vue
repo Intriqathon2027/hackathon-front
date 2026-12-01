@@ -170,8 +170,6 @@
       selectedTeam.value = null
 
       await teamStore.fetchTeams()
-
-      console.log('Teams after save:', teamStore.teams)
     } catch (err) {
       console.error('Error saving team:', err)
       text.value = t(

@@ -7,8 +7,6 @@
 
   const { t } = useI18n()
 
-  console.log('Composant FAQ chargé')
-
   const role = getRole()
   const tPrefix = getTPrefix(role, true)
 

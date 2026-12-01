@@ -181,7 +181,7 @@ import MatchmakingConfig from '@/components/organizer/matchmaking/MatchmakingCon
       try {
         await fetchUsers()
       } catch (e) {
-        console.warn('Could not refresh users:', e)
+        console.error('Error refreshing users:', e)
       }
     } catch (err) {
       console.error('Error deleting all teams:', err)
@@ -192,7 +192,7 @@ import MatchmakingConfig from '@/components/organizer/matchmaking/MatchmakingCon
         await teamStore.fetchTeams()
         await fetchUsers()
       } catch (e) {
-        console.warn('Could not refresh teams after delete error:', e)
+        console.error('Error refreshing teams after delete error:', e)
       }
     } finally {
       isDeletingAllTeams.value = false
@@ -325,7 +325,7 @@ import MatchmakingConfig from '@/components/organizer/matchmaking/MatchmakingCon
       error.value = false
       snackbar.value = true
     } catch (e) {
-      console.warn('Could not save team creation mode:', e)
+      console.error('Error saving team creation mode:', e)
     }
   }
 
@@ -493,7 +493,7 @@ import MatchmakingConfig from '@/components/organizer/matchmaking/MatchmakingCon
       } else if (orgNotFoundMatch) {
         text.value = t('organizer.teamManagement.githubOrgNotFoundError', { orgName: orgNotFoundMatch[1] })
       } else {
-        text.value = errorMessage || t('organizer.teamManagement.reposCreationError') || 'Error creating repositories'
+        text.value = t('organizer.teamManagement.reposCreationError')
       }
       error.value = true
       snackbar.value = true
@@ -506,27 +506,27 @@ import MatchmakingConfig from '@/components/organizer/matchmaking/MatchmakingCon
     try {
       await fetchUsers()
     } catch (e) {
-      console.warn('Error fetching users:', e)
+      console.error('Error fetching users:', e)
     }
     try {
       await fetchThemes()
     } catch (e) {
-      console.warn('Error fetching themes:', e)
+      console.error('Error fetching themes:', e)
     }
     try {
       await fetchMatchmakingConfig()
     } catch (e) {
-      console.warn('Error fetching matchmaking config:', e)
+      console.error('Error fetching matchmaking config:', e)
     }
     try {
       await fetchSchools()
     } catch (e) {
-      console.warn('Error fetching schools:', e)
+      console.error('Error fetching schools:', e)
     }
     try {
       await teamStore.fetchTeams()
     } catch (e) {
-      console.warn('Error fetching teams:', e)
+      console.error('Error fetching teams:', e)
     }
 
     if (import.meta.env.DEV && teamStore.teams.length === 0) {
@@ -678,7 +678,7 @@ import MatchmakingConfig from '@/components/organizer/matchmaking/MatchmakingCon
       try {
         await fetchUsers()
       } catch (e) {
-        console.warn('Could not refresh users:', e)
+        console.error('Error refreshing users:', e)
       }
     } catch (err) {
       console.error('Error deleting selected teams:', err)
@@ -689,7 +689,7 @@ import MatchmakingConfig from '@/components/organizer/matchmaking/MatchmakingCon
         await teamStore.fetchTeams()
         await fetchUsers()
       } catch (e) {
-        console.warn('Could not refresh teams after delete error:', e)
+        console.error('Error refreshing teams after delete error:', e)
       }
     } finally {
       isDeletingSelectedTeams.value = false
@@ -717,7 +717,7 @@ import MatchmakingConfig from '@/components/organizer/matchmaking/MatchmakingCon
       try {
         await fetchUsers()
       } catch (e) {
-        console.warn('Could not refresh users:', e)
+        console.error('Error refreshing users:', e)
       }
     } catch (err) {
       console.error('Error deleting team:', err)

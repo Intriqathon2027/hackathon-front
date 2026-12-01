@@ -43,7 +43,6 @@ export function getEligibleTeamsForUser(
   }
 
   const filteredTeams = teams.filter((team) => team.status === TeamStatus.UNLOCKED)
-  console.log(`Filtered teams to ${filteredTeams.length} unlocked teams.`)
 
   if (config.isActive === false) {
     return filteredTeams
@@ -74,7 +73,6 @@ export function getEligibleTeamsForUser(
         ]
 
         if (blockingTypes.includes(v.type as TeamConstraintType)) {
-          console.log('Blocking violation found for user school:', user.school)
           return true
         }
       }

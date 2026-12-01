@@ -27,7 +27,6 @@ import { UserRole } from '@/types/roles'
 
     try {
       const user = await loginWithSupabase(email.value, password.value)
-      console.log('Logged in user:', user)
 
       // Fetch phases and schedule next refresh
       await phaseStore.fetchPhases()
@@ -64,6 +63,8 @@ import { UserRole } from '@/types/roles'
           v-model="email"
           :placeholder="t('login.email')"
           :rules="[required, emailRule]"
+          type="email"
+          autocomplete="email"
           prepend-inner-icon="mdi-email"
           outlined
           dense
@@ -77,6 +78,7 @@ import { UserRole } from '@/types/roles'
           :placeholder="t('login.password')"
           :rules="[required]"
           type="password"
+          autocomplete="current-password"
           prepend-inner-icon="mdi-lock"
           outlined
           dense

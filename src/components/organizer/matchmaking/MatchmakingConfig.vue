@@ -266,7 +266,6 @@ const handleSave = async () => {
     } catch (apiError) {
       if (import.meta.env.DEV) {
         localStorage.setItem(`config_${ConfigurationKey.MATCHMAKING}`, JSON.stringify(payload))
-        console.warn('Backend unavailable or not authenticated: configuration saved locally to localStorage in DEV mode.', payload)
       } else {
         throw apiError
       }

@@ -13,7 +13,10 @@ import {
 const { t } = useI18n()
 
 const props = defineProps<{ user: UserDTO; editMode: boolean; adminPlatform: boolean }>()
-const emit = defineEmits<{ (e: 'update:user', value: UserDTO): void }>()
+const emit = defineEmits<{
+  (e: 'update:user', value: UserDTO): void
+  (e: 'error', message: string): void
+}>()
 
 const localUser = ref<UserDTO>({ ...props.user })
 const unlinkingGithub = ref(false)
@@ -36,6 +39,7 @@ const handleUnlinkGithub = async () => {
     emit('update:user', { ...localUser.value })
   } catch (error) {
     console.error('Error unlinking GitHub:', error)
+    emit('error', t('common.error'))
   } finally {
     unlinkingGithub.value = false
   }
@@ -50,6 +54,7 @@ const handleUnlinkDiscord = async () => {
     emit('update:user', { ...localUser.value })
   } catch (error) {
     console.error('Error unlinking Discord:', error)
+    emit('error', t('common.error'))
   } finally {
     unlinkingDiscord.value = false
   }

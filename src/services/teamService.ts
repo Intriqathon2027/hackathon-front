@@ -53,7 +53,6 @@ export const teamService = {
       await axios.delete(`${API_URL}/${teamId}`, { headers: getAuthHeaders() })
     } catch (error) {
       if (import.meta.env.DEV) {
-        console.warn(`[DEV] Backend delete failed or offline for team ${teamId}, continuing with local update:`, error)
         return
       }
       throw error

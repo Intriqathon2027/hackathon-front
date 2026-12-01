@@ -169,7 +169,7 @@
       logoFileInput.value = null
       evaluationGridFileInput.value = null
     } catch (err) {
-      console.error(err)
+      console.error('Error saving media settings:', err)
       snackbar.value = true
       text.value = t('common.error')
       error.value = true

@@ -157,8 +157,6 @@ const handleUpload = async () => {
     setTimeout(() => {
       uploadSuccess.value = false
     }, 3000)
-
-    console.log('File uploaded successfully:', result.path)
   } catch (error) {
     console.error('Error uploading file:', error)
     uploadError.value = t(`${tPrefix}.submission.upload.uploadError`)
