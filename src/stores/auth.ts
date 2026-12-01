@@ -57,8 +57,6 @@ export const useAuthStore = defineStore('auth', {
         } as SupabaseDecodedUser
 
         localStorage.setItem('authUser', JSON.stringify(this.user))
-      } else {
-        console.warn('Cannot update user fields: User is not authenticated.')
       }
     },
   },

@@ -62,8 +62,6 @@
   defineExpose({ getChanges, resetLocalUser })
 
   const onFileChange = async (e: Event) => {
-    console.log('File input changed')
-
     const target = e.target as HTMLInputElement
     let file = target.files?.[0]
     if (!file) return

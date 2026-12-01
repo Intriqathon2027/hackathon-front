@@ -41,7 +41,6 @@ import { TeamStatus } from '@/types/team_status'
   }
 
   const handleWithdrawTeam = (userId: string, teamId: string) => {
-    console.log('withdrawing', userId, teamId)
     emit('withdraw-team', { userId, teamId })
     showWithdrawTeamDialog.value = false
   }

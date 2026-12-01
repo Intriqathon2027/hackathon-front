@@ -16,7 +16,7 @@ import { ConfigurationKey } from '@/utils/configuration/configurationKey'
       const response = await configurationService.findOne(ConfigurationKey.LEGAL)
       terms_and_conditions.value = response.value.terms
     } catch (error) {
-      console.error('Error fetching privacy policy:', error)
+      console.error('Error fetching terms and conditions:', error)
     }
   })
 </script>

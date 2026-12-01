@@ -116,7 +116,7 @@ const handleLogout = async () => {
     await logout()
     router.push(isAdminPlatform.value ? '/admin-login' : '/login')
   } catch (err) {
-    console.error(err)
+    console.error('Error logging out:', err)
     text.value = t('errors.loadUserFailed')
     error.value = true
     snackbar.value = true
@@ -175,6 +175,7 @@ const confirmDeleteAccount = () => showConfirmDeleteAccountDialog.value = true
           :edit-mode="editMode"
           :adminPlatform="isAdminPlatform"
           @update:user="(updated) => { userInfo = updated; authStore.updateUserFields(updated) }"
+          @error="(msg) => { text = msg; error = true; snackbar = true }"
         />
       </v-col>
     </v-row>

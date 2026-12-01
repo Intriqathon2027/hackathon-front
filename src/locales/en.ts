@@ -42,6 +42,8 @@ export default {
     contacts: 'Contacts',
     connectDiscord: 'Connect your Discord',
     connectGithub: 'Connect your GitHub',
+    unlinkDiscord: 'Unlink Discord',
+    unlinkGithub: 'Unlink GitHub',
     noInterests: 'No interests added yet.',
     noPersonalInfo: 'No personal information available.',
     personalInfo: {
@@ -510,6 +512,8 @@ export default {
     },
     submission: {
       title: 'Project Submission',
+      project: 'Project',
+      noGithubLink: 'No GitHub link provided',
       team: {
         title: 'Team',
         noGithubLink: 'No GitHub link provided',
